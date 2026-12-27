@@ -1,0 +1,28 @@
+{
+  "Actions": [
+    {
+      "Icon": "static/icon.png",
+      "Name": "Launch WoW",
+      "States": [{ "Image": "static/icon.png", "FontSize": "12", "TitleAlignment": "bottom" }],
+      "Controllers": ["Keypad"],
+      "UserTitleEnabled": false,
+      "SupportedInMultiActions": true,
+      "Tooltip": "Launch World of Warcraft through Battle.net, already signed in",
+      "UUID": "com.soalverse.wowlauncher.launch",
+      "PropertyInspectorPath": "propertyInspector/index.html"
+    }
+  ],
+  "SDKVersion": 1,
+  "Author": "Soalverse",
+  "Name": "WoW Launcher",
+  "Icon": "static/icon.png",
+  "CodePath": "plugin/index.js",
+  "CodePathWin": "plugin/index.js",
+  "Description": "Launches World of Warcraft through Battle.net so you stay signed in",
+  "Category": "WoW Launcher",
+  "CategoryIcon": "static/icon.png",
+  "Version": "0.1.0",
+  "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
+  "Software": { "MinimumVersion": "3.10.188.226" },
+  "Nodejs": { "Version": "20" }
+}

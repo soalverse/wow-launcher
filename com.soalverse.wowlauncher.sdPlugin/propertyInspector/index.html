@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WoW Launcher</title>
+<style>
+  body { margin: 12px; font: 13px sans-serif; color: #ddd; background: transparent; }
+  select { margin-left: 8px; padding: 4px; color: #ddd; background: #333; border: 1px solid #555; }
+</style>
+</head>
+<body>
+<label>Version
+  <select id="game">
+    <option value="retail">Retail</option>
+    <option value="classic">Classic</option>
+    <option value="forever">Forever</option>
+  </select>
+</label>
+<script>
+  // Called by the deck software when the settings panel opens.
+  function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
+    const { action, context, payload } = JSON.parse(actionInfo);
+    const settings = (payload && payload.settings) || {};
+    const select = document.getElementById('game');
+    select.value = settings.game || 'retail';
+    const ws = new WebSocket('ws://127.0.0.1:' + port);
+    ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+    select.onchange = () => {
+      ws.send(JSON.stringify({ event: 'setSettings', action, context: uuid, payload: { ...settings, game: select.value } }));
+      ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: { key: context, game: select.value } })); // renames the key straight away
+    };
+  }
+</script>
+</body>
+</html>
