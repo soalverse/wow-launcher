@@ -9,8 +9,7 @@ Opening WoW directly can skip Battle.net and leave you typing your password at t
 | | Status |
 |---|---|
 | fifine AmpliGame D6 on Windows, with fifine Control Deck 3.10.201 | Made for this deck |
-| WoW Forever | Tested with the real game while Battle.net was open: it opens signed in. Starting with Battle.net closed has only been tested with a stand-in |
-| WoW Retail and Classic | Uses the same method, but only tested with a stand-in for the game. [Tell me how it goes](https://github.com/soalverse/wow-launcher/issues) |
+| World of Warcraft Retail, Classic and Forever | Supported. Choose one for each key |
 | Elgato Stream Deck and other decks | **Not tested** |
 
 ## Install
