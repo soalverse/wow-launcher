@@ -3,6 +3,7 @@ const path = require('node:path');
 const WebSocket = require('ws');
 const { launch, findBuilds, pickGame } = require('./launcher');
 const { gameIcon } = require('./icon');
+const { updater } = require('./update');
 
 const arg = (name) => process.argv[process.argv.indexOf(name) + 1];
 const ws = new WebSocket(`ws://127.0.0.1:${arg('-port')}`);
@@ -10,6 +11,7 @@ const send = (event, context, payload) => ws.send(JSON.stringify({ event, contex
 const setTitle = (context, title) => send('setTitle', context, { title, target: 0 });
 
 const NAMES = { retail: 'Retail', classic: 'Classic', forever: 'Forever' };
+const updates = updater('soalverse/wow-launcher');
 const games = new Map(); // key -> the version it opens
 const showName = (context) => setTitle(context, NAMES[games.get(context)]);
 // The installed game's own icon, or ours if there's none to read.
@@ -48,12 +50,14 @@ async function onPress({ context }) {
   }
 }
 
-ws.on('open', () => ws.send(JSON.stringify({ event: arg('-registerEvent'), uuid: arg('-pluginUUID') })));
+ws.on('open', () => { ws.send(JSON.stringify({ event: arg('-registerEvent'), uuid: arg('-pluginUUID') })); updates.started(); });
 ws.on('message', (raw) => {
   const msg = JSON.parse(raw.toString());
-  const { event, context, payload } = msg;
+  const { event, action, context, payload } = msg;
   if (event === 'willAppear' || event === 'didReceiveSettings') setGame(context, payload?.settings?.game);
-  else if (event === 'sendToPlugin' && games.has(payload?.key)) setGame(payload.key, payload.game);
+  else if (event === 'sendToPlugin' && payload?.type?.startsWith?.('update-')) {
+    updates.answer(payload.type).then((reply) => reply && ws.send(JSON.stringify({ event: 'sendToPropertyInspector', action, context, payload: reply })), () => {});
+  } else if (event === 'sendToPlugin' && games.has(payload?.key)) setGame(payload.key, payload.game);
   else if (event === 'keyUp') onPress(msg);
 });
 ws.on('close', () => process.exit());

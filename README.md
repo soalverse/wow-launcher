@@ -22,7 +22,15 @@ Opening WoW directly can skip Battle.net and leave you typing your password at t
 
 Play more than one? Add **Launch WoW** to a key for each. Every key shows the version it opens, with the icon of the game installed on your computer.
 
-**Updating:** quit Control Deck, copy the new folder over the old one, and open it again.
+## Updating
+
+Click any WoW Launcher key in Control Deck. The bottom of the options shows your version, and an **Update** button when there's a newer one. Control Deck closes for about 10 seconds and opens again with the new version. Your keys stay as you set them.
+
+The new version is checked before anything changes. If it doesn't start, your old one is put back by itself.
+
+**Have a version older than 0.2.0?** It doesn't have the button yet, so update by hand this once: quit Control Deck, copy the new folder over the old one, and open it again.
+
+To look for a new version, the plugin asks GitHub when you open the options. It doesn't send anything about you or your deck.
 
 ## What the key tells you
 

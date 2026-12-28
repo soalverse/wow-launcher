@@ -5,6 +5,10 @@
 <title>WoW Launcher</title>
 <style>
   body { margin: 12px; font: 13px sans-serif; color: #ddd; background: transparent; }
+  p { margin: 0 0 8px; }
+  button { padding: 5px 14px; font: inherit; color: #eee; background: #3a3a3a; border: 1px solid #5a5a5a; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #484848; }
+  button:focus-visible, select:focus-visible { outline: 2px solid #ffb347; }
   select { margin-left: 8px; padding: 4px; color: #ddd; background: #333; border: 1px solid #555; }
 </style>
 </head>
@@ -16,6 +20,7 @@
     <option value="forever">Forever</option>
   </select>
 </label>
+<script src="update.js"></script>
 <script>
   // Called by the deck software when the settings panel opens.
   function connectElgatoStreamDeckSocket(port, uuid, registerEvent, info, actionInfo) {
@@ -24,7 +29,15 @@
     const select = document.getElementById('game');
     select.value = settings.game || 'retail';
     const ws = new WebSocket('ws://127.0.0.1:' + port);
-    ws.onopen = () => ws.send(JSON.stringify({ event: registerEvent, uuid }));
+    let updated = () => {};
+    ws.onopen = () => {
+      ws.send(JSON.stringify({ event: registerEvent, uuid }));
+      updated = showUpdates((message) => { if (ws.readyState === 1) ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: message })); });
+    };
+    ws.onmessage = ({ data }) => {
+      const { event, payload: reply } = JSON.parse(data);
+      if (event === 'sendToPropertyInspector' && reply) updated(reply);
+    };
     select.onchange = () => {
       ws.send(JSON.stringify({ event: 'setSettings', action, context: uuid, payload: { ...settings, game: select.value } }));
       ws.send(JSON.stringify({ event: 'sendToPlugin', action, context: uuid, payload: { key: context, game: select.value } })); // renames the key straight away

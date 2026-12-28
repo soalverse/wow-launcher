@@ -21,7 +21,7 @@
   "Description": "Launches World of Warcraft through Battle.net so you stay signed in",
   "Category": "WoW Launcher",
   "CategoryIcon": "static/icon.png",
-  "Version": "0.1.0",
+  "Version": "0.2.0",
   "OS": [{ "Platform": "windows", "MinimumVersion": "10" }],
   "Software": { "MinimumVersion": "3.10.188.226" },
   "Nodejs": { "Version": "20" }
