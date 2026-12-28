@@ -1,6 +1,6 @@
 # WoW Launcher
 
-One key on your **fifine AmpliGame D6** that opens World of Warcraft **already signed in**.
+A free World of Warcraft plugin for the **fifine D6** (fifine AmpliGame D6): one key that opens World of Warcraft **already signed in**.
 
 Opening WoW directly can skip Battle.net and leave you typing your password at the game's login screen. This key asks Battle.net to start the game, the same as clicking **Play**, so you go straight in.
 
