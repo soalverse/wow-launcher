@@ -41,6 +41,12 @@ Play more than one? Add **Launch WoW** to a key for each. Every key shows the ve
 
 The plugin never sees or stores your password. It sends Battle.net a launch command, reads Battle.net's own files on your computer to find the game and see when it starts, and checks Blizzard's public version list for updates. It doesn't touch the game itself.
 
+## Help and support
+
+If something breaks, or you have an idea, email [help@soalverse.com](mailto:help@soalverse.com) or [open an issue](https://github.com/soalverse/wow-launcher/issues).
+
+WoW Launcher is free. If you'd like to buy me a coffee, there's a [Ko-fi](https://ko-fi.com/soalverse).
+
 ## More D6 plugins
 
 See all my plugins for the fifine AmpliGame D6 in one place: **[fifine-d6-plugins](https://github.com/soalverse/fifine-d6-plugins)**.
